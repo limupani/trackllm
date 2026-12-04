@@ -17,7 +17,7 @@ Status values: TODO, DOING, DONE (with date), CUT (moved to a later phase, with 
 | T06 | SDK trace sender | P1 · G0 | 1.5 h | T03, T05 | DONE (4 Dec) |
 | T07 | Demo Application | P1 · G0 | 2 h | T06, O3 | DONE (4 Dec) |
 | T08 | Rule-based checks | P1 | 1.5 h | T03 | DONE (4 Dec) |
-| T09 | Search API | P1 | 2 h | T08 | TODO |
+| T09 | Search API | P1 | 2 h | T08 | DONE (4 Dec) |
 | T10 | Trace detail and models API | P1 | 1 h | T09 | TODO |
 | T11 | Seed script (6 Dec scope) | P1 | 1 h | T08 | TODO |
 | T12 | Dashboard skeleton | P1 | 2 h | T00 | TODO |

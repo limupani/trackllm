@@ -13,13 +13,13 @@
 
 ## Acceptance
 
-- [ ] FR-029 to FR-033: each filter alone returns only matching traces (model, date range inclusive, cost, latency, status, flagged)
-- [ ] FR-034: `q=REFUND` finds "refund" in a prompt and in a response; `%` and `_` in `q` are treated as plain characters
-- [ ] FR-035: two filters together return only traces matching both
-- [ ] FR-036: newest first, correct `total`, page 2 returns the next rows, `pageSize` over 100 → 400
-- [ ] min > max and `from` > `to` → 400
-- [ ] A search for `' OR 1=1 --` returns no rows and no error (bound parameters)
-- [ ] Tests in `server/test/search.test.js` pass
+- [x] FR-029 to FR-033: each filter alone returns only matching traces (model, date range inclusive, cost, latency, status, flagged)
+- [x] FR-034: `q=REFUND` finds "refund" in a prompt and in a response; `%` and `_` in `q` are treated as plain characters
+- [x] FR-035: two filters together return only traces matching both
+- [x] FR-036: newest first, correct `total`, page 2 returns the next rows, `pageSize` over 100 → 400
+- [x] min > max and `from` > `to` → 400
+- [x] A search for `' OR 1=1 --` returns no rows and no error (bound parameters)
+- [x] Tests in `server/test/search.test.js` pass
 
 ## Verify
 

@@ -8,6 +8,8 @@ import { createEvaluationRepository } from "./repositories/evaluation-repository
 import { createIngestService } from "./services/ingest-service.js";
 import { createEvaluationService } from "./services/evaluation-service.js";
 import { createIngestRouter } from "./routes/ingest.js";
+import { createTraceService } from "./services/trace-service.js";
+import { createTracesRouter } from "./routes/traces.js";
 
 /**
  * Build the Express app without listening, so tests can use Supertest.
@@ -41,6 +43,7 @@ export function createApp({ db, config }) {
       onStored: (id) => evaluationService.evaluate(id),
     });
     app.use(createIngestRouter({ ingestService, apiKey: config.apiKey }));
+    app.use(createTracesRouter({ traceService: createTraceService({ traceRepository }) }));
   }
 
   app.use("/api", (req, res, next) => {
