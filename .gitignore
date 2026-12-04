@@ -1,0 +1,26 @@
+# dependencies and builds
+node_modules/
+dist/
+coverage/
+
+# secrets and local settings (never commit these)
+.env
+.env.local
+.claude/settings.local.json
+CLAUDE.local.md
+
+# local databases
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# large design source files (keep your own backup)
+design/source/*
+!design/source/README.md

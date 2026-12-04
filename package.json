@@ -1,0 +1,17 @@
+{
+  "name": "trackllm",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TRACKllm: a lightweight, self-hostable observability tool for LLM-powered applications (FYP, FAST NUCES Karachi).",
+  "type": "module",
+  "workspaces": ["sdk", "server", "dashboard", "demo-app"],
+  "engines": { "node": ">=24", "npm": ">=11" },
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:dashboard": "npm run dev -w dashboard",
+    "dev:demo": "npm run dev -w demo-app",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build -w dashboard",
+    "seed": "npm run seed -w server --"
+  }
+}

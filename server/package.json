@@ -1,0 +1,27 @@
+{
+  "name": "@trackllm/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TRACKllm server: Collector Service, query API, evaluation and SQLite storage.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../.env --watch src/index.js",
+    "start": "node --env-file-if-exists=../.env src/index.js",
+    "test": "vitest run --passWithNoTests",
+    "seed": "node --env-file-if-exists=../.env scripts/seed.js",
+    "db:peek": "node --env-file-if-exists=../.env scripts/db-peek.js",
+    "hash-password": "node scripts/hash-password.js"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "better-sqlite3": "13.2.0",
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "helmet": "8.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "7.3.2",
+    "vitest": "5.1.1"
+  }
+}
