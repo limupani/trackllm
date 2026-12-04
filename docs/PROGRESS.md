@@ -2,8 +2,8 @@
 
 *Loaded into every Claude Code session. Keep it under 40 lines. Update it with `/finish-task`.*
 
-**Last updated:** 4 December 2026 (T13 done) · **Current task:** none (T13 closed)
-**Next task:** T15 Trace Detail (PLAN: T15 before T14), then T14 Filter bar Part A
+**Last updated:** 4 December 2026 (T15 done) · **Current task:** none (T15 closed)
+**Next task:** T14 Filter bar, Part A (6 Dec scope)
 **G0 reached 4 Dec** (a day early): 3 browser messages → 3 traces. **Next gate:** G1 freeze Sun 6 December 21:00 · supervisor evaluation Mon 7 December
 
 ## Done
@@ -17,6 +17,7 @@
 - T09 Search API (4 Dec): `GET /api/traces` (Zod query, `traceRepository.search` from fixed SQL fragments, `trace-service` previews); 106 server tests.
 - T10 Detail and models API (4 Dec): `GET /api/traces/:id` (`z.uuid()`, evaluation + manual flag + `flagged`), `GET /api/models`, `flag-repository.find`; 116 server tests. T11 Seed script (4 Dec): `npm run seed -- --count N --reset`, seeded generator, fake `seed-model-*` models, ~8% errors, ~10% bad answers, rule checks run (D27); 138 server tests.
 - T12 Dashboard skeleton (4 Dec): Vite + proxy, routes (`/`→`/traces`, `/traces`, `/traces/:id`, not found), `tokens.css` (all placeholders), `Layout`/`NavBar`, state and badge components, `apiGet` + `ApiError`, `format.js`; 39 dashboard tests. T13 Trace List screen (4 Dec): `TraceListPage`, `TraceTable` (10 columns), `Pagination`, `lib/trace-list.js`, all UI_SPEC states; 68 dashboard tests.
+- T15 Trace Detail screen (4 Dec): `TraceDetailView`, `lib/trace-detail.js`, `CopyButton`, Back to list via router state, trace text escaped; 91 dashboard tests.
 
 ## Environment facts (fill in during T00)
 
@@ -28,11 +29,10 @@
 
 ## Latest sessions (newest first, keep the last 5)
 
+- 4 Dec: T15 built, 332 tests pass (91 dashboard). `TraceDetailView` (header, 10 fields + Copy ID, `<pre>` blocks that scroll, error message for error traces, rule labels, "Not scored"), `lib/trace-detail.js`, `CopyButton`; `TraceTable` passes `state.listSearch` for Back to list. Developer's defaults: 400 also "Trace not found."; no evaluation → "Rule checks have not run…". Developer's addition: HTML in trace text renders escaped, no `dangerouslySetInnerHTML` in `dashboard/src` (tests). Scratch DB check OK (flagged, error, 3,002-word trace via proxy). Developer's browser check: 3,000-word response scrolls in its block; Back to list keeps `?page=3` and `?status=error` (time link and row click). T15 done.
 - 4 Dec: T13 done, 309 tests pass (`npm test` exit 0). Developer's live check: server stopped → "Could not load traces…" + Retry; Retry reloads the list once the server is back. All 6 acceptance boxes ticked. Browser look-check of T12/T13 styling still optional.
 - 4 Dec: T13 built, 309 tests pass (68 dashboard). `TraceListPage` (URL `page` + filter keys → `/api/traces`), `TraceTable` (10 columns; real `<Link>` in Time cell, row click mouse-only, developer's request), `Pagination`, `lib/trace-list.js`. Developer's choices: page past the end → "No traces on this page." + "Go to first page"; empty or whitespace-only response → muted "(empty)", null → "—". Seeded on a scratch DB, real DB untouched. Open: live error check, browser look-check.
 - 4 Dec: T12 done, 280 tests pass (39 dashboard). Developer's changes: `apiGet` skips only undefined/null/"" (keeps `false`, `0`); only null/undefined → `—`; zero cost `$0`, zero tokens `0`; positive cost rounding to zero → `< $0.000001`; `formatDateTime(value, timeZone)` (tests use "UTC"). Proxy curl OK (`/api/health` 200). Route render test via `renderToString` + `MemoryRouter` (no jsdom). Developer's browser look-check still to do.
-- 4 Dec: T11 done, 241 tests pass (138 server). 200 traces: 17 flagged, 16 errors; two `--reset` runs identical; 10,000 in 0.57 s (formal check T22). Verify ran on a scratch DB, real `data/trackllm.db` not reset. New `traceRepository.deleteAll()`; D27.
-- 4 Dec: T10 done, 219 tests pass (116 server). Developer chose strict `z.uuid()` for `:id`. `failedRules` is `[]` when no rule failed. API contract: 400 for a malformed id. T19's FR-024 box widened (developer's request): 401 test loops over `/api/traces`, `/api/traces/:id`, `/api/models`; `/api/health` and `/api/ingest` stay open.
 
 ## Blockers and open decisions
 

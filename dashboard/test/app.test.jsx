@@ -18,10 +18,11 @@ describe("App routes", () => {
     expect(html).toContain("Loading traces…");
   });
 
-  it("FR-039 /traces/:id renders the detail page with a back link", () => {
+  it("FR-039 /traces/:id renders the detail page with a back link, loading first", () => {
     const html = renderAt("/traces/abc-123");
     expect(html).toContain("Back to list");
-    expect(html).toContain("abc-123");
+    expect(html).toContain('href="/traces"');
+    expect(html).toContain("Loading trace…");
   });
 
   it("NFR-019 an unknown route renders Page not found inside the layout", () => {

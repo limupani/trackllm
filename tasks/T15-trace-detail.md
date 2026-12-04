@@ -20,11 +20,11 @@ The manual flag panel (T18): leave its place empty.
 
 ## Acceptance
 
-- [ ] FR-039: every field shown, full prompt and response with line breaks kept; error traces show the error
-- [ ] FR-040: failed rules listed, or "All rule checks passed"; judge shows "Not scored"
-- [ ] Back to list keeps the previous filters and page
-- [ ] A 3,000-word response scrolls inside its block without breaking the layout
-- [ ] Unknown id shows "Trace not found."
+- [x] FR-039: every field shown, full prompt and response with line breaks kept; error traces show the error
+- [x] FR-040: failed rules listed, or "All rule checks passed"; judge shows "Not scored"
+- [x] Back to list keeps the previous filters and page
+- [x] A 3,000-word response scrolls inside its block without breaking the layout
+- [x] Unknown id shows "Trace not found."
 
 ## Verify
 

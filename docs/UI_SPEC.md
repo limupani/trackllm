@@ -58,6 +58,7 @@ Search runs 300 ms after typing stops, or on Enter. A min greater than its max s
 - **Evaluation** panel: each failed rule with a readable label ("Empty response", "Response too short", "Contains an error phrase"), or "All rule checks passed". Judge: score and explanation, or "Not scored".
 - **Manual flag** panel (T18): "Flag trace" button opens a note field (max 200 characters, counter shown) and "Save"; when flagged, shows the note, time and "Remove flag".
 - States: loading; "Trace not found." with a link back; error with "Retry".
+- Details (T15, developer's call, 4 December): a malformed id (API `400`) also shows "Trace not found."; no evaluation row shows "Rule checks have not run for this trace."; an error trace with no message shows "The call failed. No error message was recorded."; an empty or whitespace-only response shows a muted "(empty)". Trace text is always rendered as plain text, never as HTML.
 
 ## Screen 01: Login (`design/screens/01-login.png`, T20)
 

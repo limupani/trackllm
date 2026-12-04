@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import StatusBadge from "./StatusBadge.jsx";
 import FlagBadge from "./FlagBadge.jsx";
 import { formatCost, formatDateTime, formatLatency, formatTokens } from "../lib/format.js";
@@ -51,18 +51,21 @@ export default function TraceTable({ items }) {
  */
 function TraceRow({ trace }) {
   const navigate = useNavigate();
+  const { search } = useLocation();
   const href = `/traces/${trace.id}`;
+  // "← Back to list" on the detail page returns to these filters and this page (FR-039, D16).
+  const linkState = { listSearch: search };
 
   function handleRowClick(event) {
     if (event.target.closest("a, button")) return;
     if (window.getSelection?.().toString()) return;
-    navigate(href);
+    navigate(href, { state: linkState });
   }
 
   return (
     <tr className="trace-table__row" onClick={handleRowClick}>
       <td className="trace-table__nowrap">
-        <Link to={href}>{formatDateTime(trace.timestamp)}</Link>
+        <Link to={href} state={linkState}>{formatDateTime(trace.timestamp)}</Link>
       </td>
       <td className="trace-table__nowrap">{trace.model}</td>
       <td className="trace-table__preview">{trace.promptPreview ?? DASH}</td>

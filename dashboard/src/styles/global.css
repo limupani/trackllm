@@ -277,3 +277,117 @@ pre {
   display: flex;
   gap: var(--space-2);
 }
+
+/* Trace Detail (Screen 04) */
+.card {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card__subtitle {
+  margin: var(--space-3) 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+  font-weight: var(--text-h2-weight);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.detail-header h1 {
+  margin: 0;
+}
+
+.detail-header__meta {
+  color: var(--color-text-muted);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-6) * 6), 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin: 0;
+}
+
+.meta-grid__item {
+  min-width: 0;
+}
+
+.meta-grid dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+}
+
+.meta-grid dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The ID is long: give it the whole first row. */
+.meta-grid__item:first-child {
+  grid-column: 1 / -1;
+}
+
+.meta-grid__id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.button--small {
+  padding: 0 var(--space-2);
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+}
+
+.copy-result {
+  color: var(--color-text-muted);
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+}
+
+/* Prompt and response: keep line breaks, wrap long lines, scroll inside when very long. */
+.text-block {
+  max-height: calc(var(--space-6) * 15);
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.text-block--error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.rule-pass {
+  color: var(--color-success);
+}
+
+.rule-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
