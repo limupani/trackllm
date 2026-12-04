@@ -1,5 +1,6 @@
 import { loadConfig } from "./config.js";
 import { createApp } from "./app.js";
+import { openDatabase, closeDatabase } from "./db/database.js";
 import { logger } from "./lib/logger.js";
 
 let config;
@@ -10,9 +11,20 @@ try {
   process.exit(1);
 }
 
-// The database is opened here from T02 onwards.
-const app = createApp({ db: undefined, config });
+const db = openDatabase(config.databasePath);
+const app = createApp({ db, config });
 
-app.listen(config.port, () => {
+const server = app.listen(config.port, () => {
   logger.info("TRACKllm server started", { port: config.port });
 });
+
+function shutDown(signal) {
+  logger.info("TRACKllm server stopping", { signal });
+  server.close(() => {
+    closeDatabase(db);
+    process.exit(0);
+  });
+}
+
+process.on("SIGINT", shutDown);
+process.on("SIGTERM", shutDown);

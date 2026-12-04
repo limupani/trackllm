@@ -18,12 +18,12 @@ Search, evaluation, sessions behaviour (tables exist, no code yet).
 
 ## Acceptance
 
-- [ ] All 5 tables and the indexes exist after `openDatabase(":memory:")`
-- [ ] Insert then `findById` returns the same trace, with camelCase fields and `null`s kept
-- [ ] FR-015: a trace written to a temp file database is still there after close and reopen
-- [ ] Inserting the same id twice throws (primary key)
-- [ ] `npm run db:peek -w server` works on an empty database
-- [ ] Tests in `server/test/database.test.js` pass
+- [x] All 5 tables and the indexes exist after `openDatabase(":memory:")`
+- [x] Insert then `findById` returns the same trace, with camelCase fields and `null`s kept
+- [x] FR-015: a trace written to a temp file database is still there after close and reopen
+- [x] Inserting the same id twice throws (primary key)
+- [x] `npm run db:peek -w server` works on an empty database
+- [x] Tests in `server/test/database.test.js` pass
 
 ## Verify
 
