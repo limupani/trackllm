@@ -26,7 +26,7 @@ Model and prices are in D23 (`gpt-6-luna`, fallback `gpt-4o-mini`). Use exactly 
 - [x] FR-055: when the client throws, the page shows "Something went wrong, please try again"
 - [x] NFR-009: the OpenAI key is only read in `demo-app/server.js`; nothing key-related reaches the page
 - [x] Tests with a fake client: 400, 502 and success cases
-- [ ] Manual: 3 messages in the browser → 3 new traces in `npm run db:peek -w server` → **G0**
+- [x] Manual: 3 messages in the browser → 3 new traces in `npm run db:peek -w server` → **G0**
 
 ## Verify
 

@@ -1,0 +1,29 @@
+{
+  "good": [
+    { "description": "plain factual answer", "response": "Paris is the capital of France.", "expected": [] },
+    { "description": "code explanation", "response": "The function returns the sum of both numbers.", "expected": [] },
+    { "description": "creative answer", "response": "Here is a short poem about the sea and the moon.", "expected": [] },
+    { "description": "exactly the minimum length (20)", "response": "Exactly twenty chars", "expected": [] },
+    { "description": "padded with whitespace, long enough after trimming", "response": "   Water boils at 100 degrees Celsius at sea level.   ", "expected": [] },
+    { "description": "mentions the word error but no configured phrase", "response": "An exception means an error was raised; catch it with try/catch.", "expected": [] },
+    { "description": "close to a phrase but not equal to it", "response": "To fix 'Internal error 500', check the server logs first.", "expected": [] },
+    { "description": "apology that is still a real answer", "response": "Sorry for the wait! The answer to your question is 42.", "expected": [] },
+    { "description": "multi-line answer", "response": "Step 1: install Node.\nStep 2: run npm install.", "expected": [] },
+    { "description": "non-ASCII characters", "response": "Karachi is the largest city in Pakistan. 🇵🇰", "expected": [] },
+    { "description": "explains rate limits without the error phrase", "response": "Rate limits protect an API from too many requests per minute.", "expected": [] }
+  ],
+  "bad": [
+    { "description": "null response", "response": null, "expected": ["empty_response"] },
+    { "description": "empty string", "response": "", "expected": ["empty_response"] },
+    { "description": "only whitespace", "response": "   \n\t  ", "expected": ["empty_response"] },
+    { "description": "one word", "response": "Yes.", "expected": ["too_short"] },
+    { "description": "one character under the minimum (19)", "response": "Nineteen characters", "expected": ["too_short"] },
+    { "description": "short after trimming, long before", "response": "          Short answer.          ", "expected": ["too_short"] },
+    { "description": "error phrase in a long answer", "response": "Something went wrong while generating the answer.", "expected": ["error_keyword"] },
+    { "description": "error phrase in upper case", "response": "AN ERROR OCCURRED. Please try again later.", "expected": ["error_keyword"] },
+    { "description": "refusal boilerplate", "response": "As an AI language model, I do not have personal opinions.", "expected": ["error_keyword"] },
+    { "description": "refusal with apology", "response": "I'm sorry, but I can't share that information with you.", "expected": ["error_keyword"] },
+    { "description": "short and an error phrase", "response": "An error occurred.", "expected": ["too_short", "error_keyword"] },
+    { "description": "short error phrase in mixed case", "response": "Rate Limit Exceeded", "expected": ["too_short", "error_keyword"] }
+  ]
+}

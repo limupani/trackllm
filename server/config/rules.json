@@ -1,0 +1,13 @@
+{
+  "minResponseLength": 20,
+  "errorKeywords": [
+    "an error occurred",
+    "internal server error",
+    "something went wrong",
+    "rate limit exceeded",
+    "as an ai language model",
+    "i'm sorry, but i can't",
+    "i cannot assist with",
+    "i'm unable to help with"
+  ]
+}

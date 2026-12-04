@@ -15,12 +15,12 @@
 
 ## Acceptance
 
-- [ ] FR-016, FR-017, FR-018: every fixture gets exactly its expected failed rules
-- [ ] FR-019: two failures are both stored, in order; error traces get a row with no failures
-- [ ] FR-020: `rules_flagged = 1` when any rule failed
-- [ ] NFR-014: a rule that throws (forced in a test) leaves the trace stored and the 201 unchanged
-- [ ] The ingest reply is sent before the evaluation runs
-- [ ] Tests in `server/test/evaluation.test.js` pass
+- [x] FR-016, FR-017, FR-018: every fixture gets exactly its expected failed rules
+- [x] FR-019: two failures are both stored, in order; error traces get a row with no failures
+- [x] FR-020: `rules_flagged = 1` when any rule failed
+- [x] NFR-014: a rule that throws (forced in a test) leaves the trace stored and the 201 unchanged
+- [x] The ingest reply is sent before the evaluation runs
+- [x] Tests in `server/test/evaluation.test.js` pass
 
 ## Verify
 

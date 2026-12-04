@@ -18,6 +18,7 @@ Each rule is a small module exporting `{ name, check(trace, settings) }`. `check
 
 - Traces with `status: "error"` are **skipped**: no checks, but an `evaluation_results` row is still written with `rules_flagged = 0` and `failed_rules = NULL` (FR-019).
 - Results: `rules_flagged = 1` when at least one rule failed. `failed_rules` = JSON array of the failed rule names in the order above, for example `["too_short","error_keyword"]`, or `NULL`.
+- **One result per trace** (D25): `trace_id` is the primary key. Evaluating a trace again replaces its rule columns (`rules_flagged`, `failed_rules`, `evaluated_at`) with an upsert; the judge columns are kept.
 - A trace is **flagged** (BR-03, FR-020) when `rules_flagged = 1` or it has a manual flag.
 
 ## Settings: `server/config/rules.json` (D9)
