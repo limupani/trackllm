@@ -21,7 +21,7 @@ Status values: TODO, DOING, DONE (with date), CUT (moved to a later phase, with 
 | T10 | Trace detail and models API | P1 | 1 h | T09 | DONE (4 Dec) |
 | T11 | Seed script (6 Dec scope) | P1 | 1 h | T08 | DONE (4 Dec) |
 | T12 | Dashboard skeleton | P1 | 2 h | T00 | DONE (4 Dec) |
-| T13 | Trace List screen | P1 | 2.5 h | T09, T11, T12 | DOING: live error-state check open (stop server → Retry) |
+| T13 | Trace List screen | P1 | 2.5 h | T09, T11, T12 | DONE (4 Dec) |
 | T14 | Filter bar, Part A (6 Dec scope) | P1 | 1.5 h | T10, T13 | TODO |
 | T15 | Trace Detail screen | P1 | 2 h | T10, T13 | TODO |
 | T16 | End-to-end check (6 Dec scope) | P1 | 0.5 h | T07, T15 | TODO |
