@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { apiGet } from "../api/client.js";
 import { hasFilters, PAGE_SIZE, readListParams, withPage } from "../lib/trace-list.js";
+import FilterBar from "../components/FilterBar.jsx";
 import TraceTable from "../components/TraceTable.jsx";
 import Pagination from "../components/Pagination.jsx";
 import LoadingState from "../components/LoadingState.jsx";
@@ -15,6 +16,12 @@ export default function TraceListPage() {
   const query = searchParams.toString();
   const [reloadCount, setReloadCount] = useState(0);
   const [result, setResult] = useState({ status: "loading" });
+  const [clearCount, setClearCount] = useState(0);
+
+  const clearFilters = () => {
+    setSearchParams(new URLSearchParams());
+    setClearCount((n) => n + 1);
+  };
 
   useEffect(() => {
     let current = true; // ignore a response that arrives after the URL changed again
@@ -31,13 +38,14 @@ export default function TraceListPage() {
   return (
     <>
       <h1>Traces</h1>
+      <FilterBar clearCount={clearCount} onClear={clearFilters} />
       <TraceListView
         result={result}
         page={page}
         filtered={hasFilters(filters)}
         onRetry={() => setReloadCount((n) => n + 1)}
         onPageChange={(next) => setSearchParams(withPage(searchParams, next))}
-        onClearFilters={() => setSearchParams(new URLSearchParams())}
+        onClearFilters={clearFilters}
       />
     </>
   );

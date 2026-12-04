@@ -38,6 +38,8 @@ Behaviour comes from SRS 3.1 and the use cases. **Look** comes from the Illustra
 
 Search runs 300 ms after typing stops, or on Enter. A min greater than its max shows "Minimum must not be more than maximum." next to the field and does not search.
 
+Details (T14, developer's call, 4 December): any filter change goes back to page 1. Search updates replace the history entry; select changes and "Clear filters" add one. The search box is only overwritten when `q` changes from outside (Clear filters, Back, reload), never by the value it just sent. A spaces-only search removes `q`; the box takes at most 200 characters. A model in the URL that is not in `GET /api/models` still shows as selected; if that request fails, the Model select offers only "All models" and the list keeps working. "Clear filters" also drops a search still waiting for its 300 ms.
+
 **Table** (T13), columns in this order: Time, Model, Prompt, Response, Latency, Cost, Tokens, Status, Flag, Score. Prompt and Response show the API previews (120 characters, ellipsis). A missing response (error trace) shows "—"; an empty or whitespace-only response shows a muted "(empty)". Score shows "—" until the judge exists. The Time cell is a real link to `/traces/:id` (Tab + Enter, open in new tab); clicking elsewhere on the row also opens it (mouse only).
 
 **Below the table:** "Showing 1–25 of 312 traces" and Previous / Next buttons (`page` in the URL).

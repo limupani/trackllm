@@ -85,3 +85,77 @@ export function withPage(searchParams, page) {
 
 const countFormat = new Intl.NumberFormat("en-US");
 const formatCount = (n) => countFormat.format(n);
+
+/**
+ * New URL parameters with one filter set, or removed when the value is "".
+ * Always drops `page`, so a changed filter starts again on page 1.
+ * @param {URLSearchParams} searchParams
+ * @param {string} key one of FILTER_KEYS
+ * @param {string} value
+ * @returns {URLSearchParams}
+ */
+export function withFilter(searchParams, key, value) {
+  const next = new URLSearchParams(searchParams);
+  if (value === "") next.delete(key);
+  else next.set(key, value);
+  next.delete("page");
+  return next;
+}
+
+/**
+ * The `q` value for what is typed in the search box: "" (no search) when it is only spaces,
+ * otherwise the text exactly as typed.
+ * @param {string} text
+ * @returns {string}
+ */
+export function searchQueryValue(text) {
+  return text.trim() === "" ? "" : text;
+}
+
+/**
+ * Decide what the search box shows after `q` in the URL may have changed.
+ * `knownQ` is the last `q` this filter bar pushed or already synced. When the URL still holds
+ * it, the change was ours (or none), so the text being typed is kept. Any other value came from
+ * outside (Clear filters, Back, a link) and replaces the text.
+ * @param {{ urlQ: string, knownQ: string, text: string }} state
+ * @returns {{ text: string, knownQ: string }}
+ */
+export function syncSearchText({ urlQ, knownQ, text }) {
+  if (urlQ === knownQ) return { text, knownQ };
+  return { text: urlQ, knownQ: urlQ };
+}
+
+/**
+ * Model names for the Model select. A model chosen in the URL but missing from the list
+ * (e.g. a bookmark) is added, so the select still shows what is being filtered.
+ * @param {string[]} models from GET /api/models
+ * @param {string} selected the `model` URL value, "" when none
+ * @returns {string[]}
+ */
+export function modelOptions(models, selected) {
+  if (selected === "" || models.includes(selected)) return models;
+  return [...models, selected];
+}
+
+/**
+ * Wait `ms` after the last call before running `fn` with the latest arguments.
+ * @template {unknown[]} A
+ * @param {(...args: A) => void} fn
+ * @param {number} ms
+ * @returns {((...args: A) => void) & { cancel: () => void }}
+ */
+export function debounce(fn, ms) {
+  let timer = null;
+  const debounced = (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null;
+      fn(...args);
+    }, ms);
+  };
+  debounced.cancel = () => {
+    clearTimeout(timer);
+    timer = null;
+  };
+  return debounced;
+}
