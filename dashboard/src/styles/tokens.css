@@ -1,0 +1,65 @@
+/*
+ * Design tokens from design/DESIGN.md. The only place colours, fonts and
+ * spacing are defined (D13). All values are PLACEHOLDER until the Illustrator
+ * designs are applied (D20): change this file, nothing else.
+ */
+:root {
+  /* Colours */
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f3f6;
+  --color-border: #d9dde3;
+  --color-text: #1b1f24;
+  --color-text-muted: #5b6472;
+  --color-primary: #2f5bd3;
+  --color-primary-hover: #2549ad;
+  --color-on-primary: #ffffff;
+  --color-success: #1f7a45;
+  --color-success-bg: #e6f4ec;
+  --color-error: #b42318;
+  --color-error-bg: #fdecea;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fff4db;
+  --color-focus: #2f5bd3;
+  /* --color-chart-1 … --color-chart-3: P3 */
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --text-h1-size: 24px;
+  --text-h1-line: 32px;
+  --text-h1-weight: 600;
+  --text-h2-size: 18px;
+  --text-h2-line: 26px;
+  --text-h2-weight: 600;
+  --text-body-size: 14px;
+  --text-body-line: 20px;
+  --text-body-weight: 400;
+  --text-small-size: 12px;
+  --text-small-line: 16px;
+  --text-small-weight: 400;
+  --text-mono-size: 13px;
+  --text-mono-line: 20px;
+  --text-mono-weight: 400;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius, shadow, border */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --border-width: 1px;
+
+  /* Layout */
+  --nav-height: 56px;
+  --content-max-width: 1280px;
+  --page-padding: 24px;
+}

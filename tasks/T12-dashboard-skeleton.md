@@ -17,11 +17,11 @@
 
 ## Acceptance
 
-- [ ] `npm run dev:dashboard` shows the layout; `/traces` and an unknown route both render
-- [ ] `/api/health` works through the proxy
-- [ ] No hard-coded colours or font sizes outside `tokens.css` (search the code)
-- [ ] `format.js` tests pass (`dashboard/test/format.test.js`): `$0.000123`, `—` for null, `820 ms`, `1.24 s`
-- [ ] `npm run build -w dashboard` succeeds
+- [x] `npm run dev:dashboard` shows the layout; `/traces` and an unknown route both render (dev server 200 on `/`, `/traces`, `/traces/123`, `/no-such-page`; `test/app.test.jsx` renders layout + Traces page and "Page not found.")
+- [x] `/api/health` works through the proxy (`curl :5173/api/health` → 200 `{"status":"ok"}`)
+- [x] No hard-coded colours or font sizes outside `tokens.css` (search the code: no hex, rgb/hsl, px/rem/em or `style=` in `dashboard/src` outside `tokens.css`)
+- [x] `format.js` tests pass (`dashboard/test/format.test.js`): `$0.000123`, `—` for null, `820 ms`, `1.24 s`
+- [x] `npm run build -w dashboard` succeeds
 
 ## Verify
 
