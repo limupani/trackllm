@@ -24,7 +24,7 @@ const completion = await trackllm.chat({ model, messages });   // same body as O
 
 - Price lookup for `costUsd`: the response's `model` exactly, then the requested `model`, then the response's `model` without a `-YYYY-MM-DD` suffix (`gpt-4o-mini-2024-07-18` → `gpt-4o-mini`). No other prefix matching; no match gives `costUsd: null` (D10). The trace keeps the response's model name.
 - `createClient` never throws for a missing `collectorUrl` or `apiKey`. It logs one configuration warning and `chat()` still works without tracing (FR-009). A missing `providerApiKey` throws, because no LLM call is possible.
-- `chat()` resolves with the provider's response unchanged (NFR-005). If the provider returns an HTTP error, `chat()` rejects with a `ProviderError` that has `status` (number) and `body` (the provider's error JSON, unchanged). Network failures reject with the original error. Either way, a trace with `status: "error"` is sent.
+- `chat()` resolves with the provider's response unchanged (NFR-005). If the provider returns an HTTP error, `chat()` rejects with a `ProviderError` that has `status` (number), `body` (the provider's error JSON, unchanged) and `message` (the provider's readable message, for OpenAI `body.error.message`, else `OpenAI returned HTTP <status>`). Network failures reject with the original error. Either way, a trace with `status: "error"` is sent.
 - Tracing never throws, never delays the result, and never logs prompt or response text.
 
 ## Collector API (SDK → server)

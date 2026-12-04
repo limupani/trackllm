@@ -13,13 +13,13 @@
 
 ## Acceptance
 
-- [ ] FR-001, FR-010: `chat()` posts to `/chat/completions` on the stub with the bearer key
-- [ ] NFR-005: returned value deep-equals the stub's JSON
-- [ ] FR-002: stub returns 429 → `chat()` rejects with `ProviderError`, `status` 429, `body` unchanged
-- [ ] FR-003, FR-004: the trace handed to the sender has latency and token counts
-- [ ] A sender whose `send` throws does not change the result of `chat()`
-- [ ] `stream: true` is rejected with a clear message
-- [ ] Tests use a local stub server only
+- [x] FR-001, FR-010: `chat()` posts to `/chat/completions` on the stub with the bearer key
+- [x] NFR-005: returned value deep-equals the stub's JSON
+- [x] FR-002: stub returns 429 → `chat()` rejects with `ProviderError`, `status` 429, `body` unchanged
+- [x] FR-003, FR-004: the trace handed to the sender has latency and token counts
+- [x] A sender whose `send` throws does not change the result of `chat()`
+- [x] `stream: true` is rejected with a clear message
+- [x] Tests use a local stub server only
 
 ## Verify
 

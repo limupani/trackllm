@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildTrace, promptText } from "../src/trace-builder.js";
+import { ProviderError } from "../src/errors.js";
 
 const CONTRACT_FIELDS = [
   "timestamp",
@@ -26,12 +27,14 @@ const request = {
   ],
 };
 
+// The adapter's provider-neutral result (NFR-020), not a raw provider response.
 function okResult(overrides = {}) {
   return {
-    id: "chatcmpl-1",
+    text: "An observability tool.",
     model: "model-a",
-    choices: [{ index: 0, message: { role: "assistant", content: "An observability tool." } }],
-    usage: { prompt_tokens: 12, completion_tokens: 48, total_tokens: 60 },
+    inputTokens: 12,
+    outputTokens: 48,
+    totalTokens: 60,
     ...overrides,
   };
 }
@@ -149,7 +152,7 @@ describe("buildTrace model and price lookup", () => {
     const trace = buildTrace({
       provider: "openai",
       request,
-      result: okResult({ model: undefined }),
+      result: okResult({ model: null }),
       timestamp,
       latencyMs: 100,
       prices,
@@ -157,11 +160,11 @@ describe("buildTrace model and price lookup", () => {
     expect(trace.model).toBe("model-a");
   });
 
-  it("FR-004 FR-005 missing usage → token counts and cost null", () => {
+  it("FR-004 FR-005 missing token counts → token counts and cost null", () => {
     const trace = buildTrace({
       provider: "openai",
       request,
-      result: okResult({ usage: undefined }),
+      result: okResult({ inputTokens: null, outputTokens: null, totalTokens: null }),
       timestamp,
       latencyMs: 100,
       prices,
@@ -175,7 +178,7 @@ describe("buildTrace model and price lookup", () => {
   });
 
   it("FR-003 response is null when the answer has no text content", () => {
-    const result = okResult({ choices: [{ message: { role: "assistant", content: null } }] });
+    const result = okResult({ text: null });
     const trace = buildTrace({ provider: "openai", request, result, timestamp, latencyMs: 1, prices });
     expect(trace.response).toBeNull();
   });
@@ -183,10 +186,10 @@ describe("buildTrace model and price lookup", () => {
 
 describe("buildTrace on error", () => {
   function providerError() {
-    const error = new Error("OpenAI returned HTTP 429");
-    error.status = 429;
-    error.body = { error: { message: "Rate limit reached", type: "rate_limit" } };
-    return error;
+    return new ProviderError("Rate limit reached", {
+      status: 429,
+      body: { error: { message: "Rate limit reached", type: "rate_limit" } },
+    });
   }
 
   it("FR-006 BR-02 provider error → status error with the provider message", () => {
@@ -211,6 +214,13 @@ describe("buildTrace on error", () => {
       costUsd: null,
       latencyMs: 300,
     });
+  });
+
+  it("NFR-020 buildTrace reads only error.message, not a provider body", () => {
+    const error = new Error("Readable message");
+    error.body = { error: { message: "Provider-specific text" } };
+    const trace = buildTrace({ provider: "x", request, error, timestamp, latencyMs: 1, prices });
+    expect(trace.errorMessage).toBe("Readable message");
   });
 
   it("FR-006 BR-02 network error → error.message is used", () => {

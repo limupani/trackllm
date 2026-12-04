@@ -7,8 +7,10 @@ import { estimateCost, findPriceKey } from "./cost.js";
  * @param {string} input.provider e.g. "openai"
  * @param {{ model: string, messages: Array<{role: string, content: string|Array<object>}> }} input.request
  *   the body the Host Application passed to chat()
- * @param {object} [input.result] the provider's parsed response (success only)
- * @param {Error & { body?: any }} [input.error] the provider or network error (failure only)
+ * @param {{ text?: string|null, model?: string|null, inputTokens?: number|null,
+ *   outputTokens?: number|null, totalTokens?: number|null }} [input.result]
+ *   the adapter's provider-neutral result (success only, NFR-020)
+ * @param {Error} [input.error] the provider or network error (failure only); its message is used
  * @param {Date|string} input.timestamp when the call started
  * @param {number} input.latencyMs
  * @param {object} [input.prices] USD per 1,000,000 tokens, keyed by model
@@ -17,9 +19,8 @@ import { estimateCost, findPriceKey } from "./cost.js";
 export function buildTrace({ provider, request, result, error, timestamp, latencyMs, prices }) {
   const failed = Boolean(error);
   const model = (!failed && nonEmptyString(result?.model)) || request?.model;
-  const usage = failed ? {} : result?.usage ?? {};
-  const inputTokens = tokenCount(usage.prompt_tokens);
-  const outputTokens = tokenCount(usage.completion_tokens);
+  const inputTokens = failed ? null : tokenCount(result?.inputTokens);
+  const outputTokens = failed ? null : tokenCount(result?.outputTokens);
   const priceKey = failed ? null : findPriceKey(prices, result?.model, request?.model);
 
   return {
@@ -27,10 +28,10 @@ export function buildTrace({ provider, request, result, error, timestamp, latenc
     provider,
     model,
     prompt: promptText(request?.messages),
-    response: failed ? null : responseText(result),
+    response: failed ? null : stringOrNull(result?.text),
     inputTokens,
     outputTokens,
-    totalTokens: tokenCount(usage.total_tokens),
+    totalTokens: failed ? null : tokenCount(result?.totalTokens),
     costUsd: priceKey === null ? null : estimateCost(priceKey, inputTokens, outputTokens, prices),
     latencyMs: Math.max(0, Math.round(latencyMs)),
     status: failed ? "error" : "success",
@@ -59,14 +60,11 @@ function contentText(content) {
     .join("\n");
 }
 
-function responseText(result) {
-  const content = result?.choices?.[0]?.message?.content;
-  return typeof content === "string" ? content : null;
+function stringOrNull(value) {
+  return typeof value === "string" ? value : null;
 }
 
 function errorText(error) {
-  const providerMessage = error?.body?.error?.message;
-  if (nonEmptyString(providerMessage)) return providerMessage;
   return nonEmptyString(error?.message) || String(error);
 }
 

@@ -30,6 +30,8 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 | D22 | `POST /api/ingest` accepts a `timestamp` with `Z` or an offset and stores it as UTC (`new Date(ts).toISOString()`). Optional trace fields may be omitted and are stored as `null`. | Stored timestamps are text, so one format keeps date sorting and filtering (T09) correct. Developer's call, T03, 4 December. |
 | D23 | **Demo model (closes O3):** `DEMO_MODEL=gpt-6-luna`, fallback `gpt-4o-mini` (deprecated, shutdown 14 January 2027). Prices in USD per 1,000,000 tokens: `gpt-6-luna` 0.10 input / 0.50 output; `gpt-4o-mini` 0.15 input / 0.60 output. Both go into `demo-app/prices.json` in T07. The first real call in T07 must confirm `gpt-6-luna` accepts our request parameters. | Source: developers.openai.com/api/docs/pricing, read 4 December 2026. Developer's call, 4 December. |
 
+| D24 | **Provider-neutral adapter result (NFR-020).** A `ProviderAdapter.call()` returns `{ raw, text, model, inputTokens, outputTokens, totalTokens }`; `buildTrace` reads only these fields and `error.message`. The adapter turns the provider's error body into a readable `ProviderError.message` (OpenAI: `body.error.message`). `chat()` returns `raw` unchanged. | Keeps all OpenAI response layout in `providers/openai.js`, so a second provider needs no change to `client.js` or `trace-builder.js`. Developer's call, T05, 4 December (changed T04's `buildTrace`). |
+
 ## Open
 
 | # | Question | Recommended answer | Needed by |
