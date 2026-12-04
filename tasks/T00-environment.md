@@ -24,12 +24,12 @@ Any source code.
 
 ## Acceptance
 
-- [ ] `npm install` succeeds
-- [ ] `better-sqlite3` opens an in-memory database
-- [ ] `npm test` exits 0
-- [ ] Node and npm versions and the OS are recorded in `docs/PROGRESS.md`; D15 is decided
-- [ ] Developer confirms `.env` exists with an API key of at least 32 characters
-- [ ] Scaffold committed to git
+- [x] `npm install` succeeds
+- [x] `better-sqlite3` opens an in-memory database
+- [x] `npm test` exits 0
+- [x] Node and npm versions and the OS are recorded in `docs/PROGRESS.md`; D15 is decided
+- [x] Developer confirms `.env` exists with an API key of at least 32 characters
+- [x] Scaffold committed to git
 
 ## Verify
 

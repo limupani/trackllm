@@ -20,7 +20,7 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 | D12 | Sessions (P2): stored in SQLite as the SHA-256 hash of a random token, cookie `trackllm_session`, 60 minutes idle, lock-out after 5 failed log-ins in 10 minutes for 5 minutes, bcryptjs cost 12, one user from environment variables. | SRS FR-024 to FR-028, NFR-007, NFR-010, NFR-012. |
 | D13 | Dashboard colours, fonts and spacing come only from CSS variables in `tokens.css`. Until the Illustrator values arrive, `design/DESIGN.md` holds marked **placeholder** values, so work is never blocked. | UI is designed in parallel. |
 | D14 | Tests never call the real OpenAI API. They use a local stub HTTP server. | Cost, speed, reliability. |
-| D15 | Node.js 26 LTS preferred, Node.js 24 LTS if `better-sqlite3` fails to install on 26. Confirmed in T00. | `docs/TECH_STACK.md`. |
+| D15 | **Node.js 26** (26.14.0) with npm 11.21.3. `better-sqlite3` 13.2.0 installed and opened an in-memory database on Node 26 on Windows 11, so Node 24 is not needed. Confirmed in T00, 4 December 2026. | `docs/TECH_STACK.md`. |
 | D16 | The Dashboard filters live in the URL query string, so "Back to list" keeps them (FR-039) and a filtered view can be bookmarked. | Simple, no global state library. |
 | D17 | The Dashboard hides the "Overview" and "Log out" items until T21 and T20 exist. | Never show a screen that is not built. |
 | D18 | The Demo Chat Page is one static HTML page with plain JavaScript, served by the Demo Application's Express server. | Saves time. The SDS figure label "React page" needs a small edit (see Document sync). |

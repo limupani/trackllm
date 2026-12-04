@@ -24,3 +24,5 @@ Thumbs.db
 # large design source files (keep your own backup)
 design/source/*
 !design/source/README.md
+
+.vscode/
