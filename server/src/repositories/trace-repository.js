@@ -100,8 +100,18 @@ export function createTraceRepository(db) {
   );
   const findByIdStatement = db.prepare(`SELECT ${columnNames.join(", ")} FROM traces WHERE id = ?`);
   const listModelsStatement = db.prepare("SELECT DISTINCT model FROM traces ORDER BY model");
+  const deleteAllStatement = db.prepare("DELETE FROM traces");
 
   return {
+    /**
+     * Delete every trace. Evaluation results and manual flags go with them (ON DELETE CASCADE).
+     * Used only by the seed script's --reset.
+     * @returns {number} How many traces were deleted.
+     */
+    deleteAll() {
+      return deleteAllStatement.run().changes;
+    },
+
     /**
      * Store one trace. Throws if the id already exists.
      * @param {object} trace Trace with camelCase fields.

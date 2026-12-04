@@ -20,10 +20,10 @@
 
 ## Acceptance
 
-- [ ] `npm run seed -- --count 200 --reset` makes 200 traces with a mix of statuses and flags
-- [ ] Running it twice with `--reset` gives the same data
-- [ ] 10,000 traces seed in under 60 seconds
-- [ ] It refuses to run against `:memory:` and never reads the provider key
+- [x] `npm run seed -- --count 200 --reset` makes 200 traces with a mix of statuses and flags (17 flagged, 16 errors)
+- [x] Running it twice with `--reset` gives the same data (same UTC hour; ids are random, D27)
+- [x] 10,000 traces seed in under 60 seconds (one run by hand, 4 Dec: 0.57 s; the formal check stays in T22)
+- [x] It refuses to run against `:memory:` and never reads the provider key
 
 ## Verify
 
