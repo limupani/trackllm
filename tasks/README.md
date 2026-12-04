@@ -24,7 +24,7 @@ Status values: TODO, DOING, DONE (with date), CUT (moved to a later phase, with 
 | T13 | Trace List screen | P1 | 2.5 h | T09, T11, T12 | DONE (4 Dec) |
 | T14 | Filter bar, Part A (6 Dec scope) | P1 | 1.5 h | T10, T13 | DONE (4 Dec; range check moved to T14B) |
 | T15 | Trace Detail screen | P1 | 2 h | T10, T13 | DONE (4 Dec) |
-| T16 | End-to-end check (6 Dec scope) | P1 | 0.5 h | T07, T15 | TODO |
+| T16 | End-to-end check (6 Dec scope) | P1 | 0.5 h | T07, T15 | DONE (4 Dec; e2e.js, benchmarks and search timing moved to T22) |
 | T17 | Test report and freeze (6 Dec scope) | P1 · G1 | 1 h | T16 | TODO |
 | T14B | Filter bar, Part B: date, cost, latency controls | P2 | 1 h | T17 | TODO |
 | T18 | Manual flagging | P2 | 1.5 h | T17 | TODO |
