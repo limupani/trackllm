@@ -9,7 +9,7 @@ Status values: TODO, DOING, DONE (with date), CUT (moved to a later phase, with 
 | ID | Task | Phase | Est. | Depends on | Status |
 |---|---|---|---|---|---|
 | T00 | Environment and bootstrap | P1 · G0 | 1 h | none | DONE (4 Dec) |
-| T01 | Server skeleton | P1 · G0 | 1 h | T00 | TODO |
+| T01 | Server skeleton | P1 · G0 | 1 h | T00 | DONE (4 Dec) |
 | T02 | Database layer | P1 · G0 | 1.5 h | T01 | TODO |
 | T03 | Collector ingest endpoint | P1 · G0 | 1.5 h | T02 | TODO |
 | T04 | SDK core: config, cost, trace builder | P1 · G0 | 1.5 h | T00 | TODO |

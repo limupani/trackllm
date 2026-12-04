@@ -18,12 +18,12 @@ Database, ingest, auth.
 
 ## Acceptance
 
-- [ ] `GET /api/health` returns 200 `{ "status": "ok" }`
-- [ ] Unknown `/api/...` route returns 404 in the error format
-- [ ] A route that throws returns 500 `INTERNAL_ERROR` with no stack trace in the body
-- [ ] Malformed JSON body returns 400
-- [ ] Missing or short `TRACKLLM_API_KEY` stops start-up with a clear message (tested on `loadConfig`)
-- [ ] Tests in `server/test/app.test.js` and `server/test/config.test.js` pass
+- [x] `GET /api/health` returns 200 `{ "status": "ok" }`
+- [x] Unknown `/api/...` route returns 404 in the error format
+- [x] A route that throws returns 500 `INTERNAL_ERROR` with no stack trace in the body
+- [x] Malformed JSON body returns 400
+- [x] Missing or short `TRACKLLM_API_KEY` stops start-up with a clear message (tested on `loadConfig`)
+- [x] Tests in `server/test/app.test.js` and `server/test/config.test.js` pass
 
 ## Verify
 
