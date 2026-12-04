@@ -15,7 +15,7 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 | D7 | The schema is SDS 5.1: five tables, all created at start-up from `schema.sql`. Behaviour for `manual_flags`, `sessions` and `login_attempts` comes in later tasks. | Code and submitted SDS stay identical; no migrations. |
 | D8 | Rule checks run **after** the ingest response is sent (`setImmediate`). Their failure never affects storage. | SRS NFR-004, NFR-014. |
 | D9 | Rule defaults: minimum length 20 characters and the phrase list in `docs/EVALUATION_RULES.md`, kept in `server/config/rules.json`. | Editable without code changes. |
-| D10 | Model prices are USD **per 1,000,000 tokens** in `demo-app/prices.json`, passed to the SDK. A missing price gives cost `null`. **Never invent a price.** | SRS FR-005, BR-01. |
+| D10 | Model prices are USD **per 1,000,000 tokens** in `demo-app/prices.json`, passed to the SDK. A missing price gives cost `null`. **Never invent a price.** Price lookup order: the response's model exactly → the requested model → the response's model without a `-YYYY-MM-DD` suffix; no other prefix matching (T04, 4 December). | SRS FR-005, BR-01. |
 | D11 | List pages: default 25 rows, maximum 100, newest first. | SRS FR-036. |
 | D12 | Sessions (P2): stored in SQLite as the SHA-256 hash of a random token, cookie `trackllm_session`, 60 minutes idle, lock-out after 5 failed log-ins in 10 minutes for 5 minutes, bcryptjs cost 12, one user from environment variables. | SRS FR-024 to FR-028, NFR-007, NFR-010, NFR-012. |
 | D13 | Dashboard colours, fonts and spacing come only from CSS variables in `tokens.css`. Until the Illustrator values arrive, `design/DESIGN.md` holds marked **placeholder** values, so work is never blocked. | UI is designed in parallel. |
@@ -28,13 +28,13 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 | D20 | The Dashboard for 7 December uses the placeholder tokens in `design/DESIGN.md`. The Illustrator designs are applied after the evaluation (8 to 11 December) by changing `tokens.css` and the screens. | No time to design and build before Sunday. Tokens keep the restyle cheap. |
 | D21 | T11, T14, T16 and T17 have a smaller "6 Dec scope". The parts left out move to T14 Part B and T22. | P1 totals about 30 hours with no slack. |
 | D22 | `POST /api/ingest` accepts a `timestamp` with `Z` or an offset and stores it as UTC (`new Date(ts).toISOString()`). Optional trace fields may be omitted and are stored as `null`. | Stored timestamps are text, so one format keeps date sorting and filtering (T09) correct. Developer's call, T03, 4 December. |
+| D23 | **Demo model (closes O3):** `DEMO_MODEL=gpt-6-luna`, fallback `gpt-4o-mini` (deprecated, shutdown 14 January 2027). Prices in USD per 1,000,000 tokens: `gpt-6-luna` 0.10 input / 0.50 output; `gpt-4o-mini` 0.15 input / 0.60 output. Both go into `demo-app/prices.json` in T07. The first real call in T07 must confirm `gpt-6-luna` accepts our request parameters. | Source: developers.openai.com/api/docs/pricing, read 4 December 2026. Developer's call, 4 December. |
 
 ## Open
 
 | # | Question | Recommended answer | Needed by |
 |---|---|---|---|
 | O2 | Confirm D18 (static chat page). | Accept. | before T07 |
-| O3 | **OpenAI model name and prices** for the Demo Application. | The developer picks a cheap current model from the OpenAI documentation and copies its prices into `demo-app/prices.json`. | Friday night |
 | O4 | **Hosting for a cloud demo.** Free Render loses the SQLite file on restart. | Run locally for the defense. Decide hosting in FYP-II. | FYP-II |
 | O5 | **Team size.** SRS and SDS list two members, but one person is building. | Tell the supervisor, and update the team lists if the project is now individual. | before the report |
 

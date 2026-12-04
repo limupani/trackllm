@@ -18,12 +18,12 @@ HTTP calls (T05, T06).
 
 ## Acceptance
 
-- [ ] FR-005: cost = (in × inPrice + out × outPrice) / 1,000,000; no price → `null`; missing tokens → `null`
-- [ ] FR-003, FR-004: built trace has prompt text, response, model, timestamp, latency and the three token counts
-- [ ] FR-006: error input gives `status: "error"` with the message
-- [ ] FR-009: missing collector settings → one warning, `tracingEnabled: false`, no throw
-- [ ] Prompt text handles string content and array content
-- [ ] Tests in `sdk/test/` pass
+- [x] FR-005: cost = (in × inPrice + out × outPrice) / 1,000,000; no price → `null`; missing tokens → `null`
+- [x] FR-003, FR-004: built trace has prompt text, response, model, timestamp, latency and the three token counts
+- [x] FR-006: error input gives `status: "error"` with the message
+- [x] FR-009: missing collector settings → one warning, `tracingEnabled: false`, no throw
+- [x] Prompt text handles string content and array content
+- [x] Tests in `sdk/test/` pass
 
 ## Verify
 
