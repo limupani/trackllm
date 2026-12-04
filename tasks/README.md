@@ -14,7 +14,7 @@ Status values: TODO, DOING, DONE (with date), CUT (moved to a later phase, with 
 | T03 | Collector ingest endpoint | P1 · G0 | 1.5 h | T02 | DONE (4 Dec) |
 | T04 | SDK core: config, cost, trace builder | P1 · G0 | 1.5 h | T00 | DONE (4 Dec) |
 | T05 | SDK OpenAI adapter and `chat()` | P1 · G0 | 2 h | T04 | DONE (4 Dec) |
-| T06 | SDK trace sender | P1 · G0 | 1.5 h | T03, T05 | TODO |
+| T06 | SDK trace sender | P1 · G0 | 1.5 h | T03, T05 | DONE (4 Dec) |
 | T07 | Demo Application | P1 · G0 | 2 h | T06, O3 | TODO |
 | T08 | Rule-based checks | P1 | 1.5 h | T03 | TODO |
 | T09 | Search API | P1 | 2 h | T08 | TODO |

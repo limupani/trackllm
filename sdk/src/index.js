@@ -1,10 +1,11 @@
 import { normalizeOptions } from "./config.js";
 import { createOpenAIAdapter } from "./providers/openai.js";
 import { createChat } from "./client.js";
+import { createTraceSender } from "./sender.js";
 
 export { ProviderError } from "./errors.js";
 
-// Replaced by the real TraceSender in T06.
+// Used when collectorUrl or apiKey is missing: chat() still works, nothing is traced (FR-009).
 const noopSender = { send() {} };
 
 /**
@@ -17,5 +18,8 @@ const noopSender = { send() {} };
 export function createClient(options) {
   const config = normalizeOptions(options);
   const adapter = createOpenAIAdapter({ apiKey: config.providerApiKey });
-  return { chat: createChat({ config, adapter, sender: noopSender }) };
+  const sender = config.tracingEnabled
+    ? createTraceSender({ collectorUrl: config.collectorUrl, apiKey: config.apiKey })
+    : noopSender;
+  return { chat: createChat({ config, adapter, sender }) };
 }

@@ -12,12 +12,12 @@
 
 ## Acceptance
 
-- [ ] FR-008: the stub Collector receives the `X-TrackLLM-Key` header and the trace JSON
-- [ ] FR-007: with a stub Collector that waits 2 s, `chat()` resolves in under 300 ms
-- [ ] NFR-013: with nothing listening on the Collector port, 50 `chat()` calls all resolve, and the 95th percentile of extra delay is under 200 ms
-- [ ] Above `maxPending`, traces are dropped with one warning, and memory does not grow
-- [ ] Warnings never contain prompt or response text
-- [ ] Tests in `sdk/test/sender.test.js` pass
+- [x] FR-008: the stub Collector receives the `X-TrackLLM-Key` header and the trace JSON
+- [x] FR-007: with a stub Collector that waits 2 s, `chat()` resolves in under 300 ms
+- [x] NFR-013: with nothing listening on the Collector port, 50 `chat()` calls all resolve, and the 95th percentile of extra delay is under 200 ms
+- [x] Above `maxPending`, traces are dropped with one warning, and memory does not grow
+- [x] Warnings never contain prompt or response text
+- [x] Tests in `sdk/test/sender.test.js` pass
 
 ## Verify
 

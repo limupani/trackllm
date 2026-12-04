@@ -9,7 +9,9 @@ try {
   const { count } = db.prepare("SELECT COUNT(*) AS count FROM traces").get();
   const latest = db
     .prepare(
-      `SELECT id, timestamp, model, status, latency_ms
+      // A short id keeps the table inside a normal terminal width.
+      `SELECT substr(id, 1, 8) AS id, timestamp, model, status, latency_ms,
+              input_tokens, output_tokens, cost_usd
        FROM traces ORDER BY timestamp DESC, id DESC LIMIT 5`,
     )
     .all();
