@@ -23,7 +23,7 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 | D15 | **Node.js 26** (26.14.0) with npm 11.21.3. `better-sqlite3` 13.2.0 installed and opened an in-memory database on Node 26 on Windows 11, so Node 24 is not needed. Confirmed in T00, 4 December 2026. | `docs/TECH_STACK.md`. |
 | D16 | The Dashboard filters live in the URL query string, so "Back to list" keeps them (FR-039) and a filtered view can be bookmarked. | Simple, no global state library. |
 | D17 | The Dashboard hides the "Overview" and "Log out" items until T21 and T20 exist. | Never show a screen that is not built. |
-| D18 | The Demo Chat Page is one static HTML page with plain JavaScript, served by the Demo Application's Express server. | Saves time. The SDS figure label "React page" needs a small edit (see Document sync). |
+| D18 | The Demo Chat Page is one static HTML page with plain JavaScript, served by the Demo Application's Express server. Confirmed by the developer 4 December (closes O2). | Saves time. The SDS figure label "React page" needs a small edit (see Document sync). |
 | D19 | Supervisor evaluation is on **Monday 7 December**. FYP-I is frozen on Sunday 6 December at 21:00 (gate G1, tag `fyp1-eval`). Replaces O6. | Date changed by the supervisor on 4 December. |
 | D20 | The Dashboard for 7 December uses the placeholder tokens in `design/DESIGN.md`. The Illustrator designs are applied after the evaluation (8 to 11 December) by changing `tokens.css` and the screens. | No time to design and build before Sunday. Tokens keep the restyle cheap. |
 | D21 | T11, T14, T16 and T17 have a smaller "6 Dec scope". The parts left out move to T14 Part B and T22. | P1 totals about 30 hours with no slack. |
@@ -36,7 +36,6 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 
 | # | Question | Recommended answer | Needed by |
 |---|---|---|---|
-| O2 | Confirm D18 (static chat page). | Accept. | before T07 |
 | O4 | **Hosting for a cloud demo.** Free Render loses the SQLite file on restart. | Run locally for the defense. Decide hosting in FYP-II. | FYP-II |
 | O5 | **Team size.** SRS and SDS list two members, but one person is building. | Tell the supervisor, and update the team lists if the project is now individual. | before the report |
 

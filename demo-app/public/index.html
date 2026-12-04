@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TRACKllm Demo Chat</title>
+    <link rel="stylesheet" href="chat.css" />
+  </head>
+  <body>
+    <main>
+      <h1>TRACKllm Demo Chat</h1>
+      <p class="hint">Every message is answered by an LLM through the TRACKllm SDK and shows up as a trace in the Dashboard.</p>
+
+      <ol id="conversation" class="conversation" aria-live="polite" aria-label="Conversation"></ol>
+
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <form id="chat-form" class="composer">
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="3" maxlength="4000"
+          aria-describedby="message-help"></textarea>
+        <p id="message-help" class="help">Enter sends. Shift+Enter starts a new line.</p>
+        <button id="send" type="submit">Send</button>
+      </form>
+    </main>
+    <script type="module" src="chat.js"></script>
+  </body>
+</html>

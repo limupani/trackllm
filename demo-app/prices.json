@@ -1,0 +1,4 @@
+{
+  "gpt-6-luna": { "inputPerMillion": 0.1, "outputPerMillion": 0.5 },
+  "gpt-4o-mini": { "inputPerMillion": 0.15, "outputPerMillion": 0.6 }
+}

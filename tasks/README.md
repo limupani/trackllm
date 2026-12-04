@@ -15,7 +15,7 @@ Status values: TODO, DOING, DONE (with date), CUT (moved to a later phase, with 
 | T04 | SDK core: config, cost, trace builder | P1 · G0 | 1.5 h | T00 | DONE (4 Dec) |
 | T05 | SDK OpenAI adapter and `chat()` | P1 · G0 | 2 h | T04 | DONE (4 Dec) |
 | T06 | SDK trace sender | P1 · G0 | 1.5 h | T03, T05 | DONE (4 Dec) |
-| T07 | Demo Application | P1 · G0 | 2 h | T06, O3 | TODO |
+| T07 | Demo Application | P1 · G0 | 2 h | T06, O3 | DOING (4 Dec): manual 3-message check left |
 | T08 | Rule-based checks | P1 | 1.5 h | T03 | TODO |
 | T09 | Search API | P1 | 2 h | T08 | TODO |
 | T10 | Trace detail and models API | P1 | 1 h | T09 | TODO |
