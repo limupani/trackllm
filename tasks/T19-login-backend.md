@@ -20,7 +20,7 @@
 
 ## Acceptance
 
-- [ ] FR-024: `/api/traces` without a session → 401
+- [ ] FR-024: one test loops over `GET /api/traces`, `GET /api/traces/:id` and `GET /api/models`: each returns 401 without a session; the same test checks that `GET /api/health` (200) and `POST /api/ingest` (201 with the API key) stay reachable without a session
 - [ ] FR-025: right credentials → 200 and cookie; wrong username or password → 401
 - [ ] FR-026: same message for wrong username and wrong password
 - [ ] FR-027: after logout the old cookie gets 401

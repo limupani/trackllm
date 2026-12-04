@@ -12,12 +12,12 @@
 
 ## Acceptance
 
-- [ ] Detail of a successful flagged trace includes all fields, `evaluation.failedRules` as an array and `flagged: true`
-- [ ] Detail of an error trace has `response: null` and the `errorMessage`
-- [ ] Detail before evaluation ran has `evaluation: null`
-- [ ] Unknown id → 404; malformed id → 400
-- [ ] `/api/models` returns distinct, sorted names
-- [ ] Tests pass
+- [x] Detail of a successful flagged trace includes all fields, `evaluation.failedRules` as an array and `flagged: true`
+- [x] Detail of an error trace has `response: null` and the `errorMessage`
+- [x] Detail before evaluation ran has `evaluation: null`
+- [x] Unknown id → 404; malformed id → 400
+- [x] `/api/models` returns distinct, sorted names
+- [x] Tests pass
 
 ## Verify
 

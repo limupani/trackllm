@@ -2,8 +2,8 @@
 
 *Loaded into every Claude Code session. Keep it under 40 lines. Update it with `/finish-task`.*
 
-**Last updated:** 4 December 2026 (T09 done) · **Current task:** none
-**Next task:** T10, Trace detail and models API
+**Last updated:** 4 December 2026 (T10 done) · **Current task:** none
+**Next task:** T11, Seed script (6 Dec scope)
 **G0 reached 4 Dec** (a day early): 3 browser messages → 3 traces. **Next gate:** G1 freeze Sun 6 December 21:00 · supervisor evaluation Mon 7 December
 
 ## Done
@@ -16,6 +16,7 @@
 - T07 Demo Application (4 Dec): static chat page + Express app, every call through `trackllm.chat`, D23 prices; 23 demo-app tests. **G0 reached.**
 - T08 Rule-based checks (4 Dec): `rules.json` + `loadRules` (Zod), 3 rules, evaluation repository (upsert, D25) and service, wired as `onStored`; 79 server tests.
 - T09 Search API (4 Dec): `GET /api/traces` (Zod query, `traceRepository.search` from fixed SQL fragments, `trace-service` previews); 106 server tests.
+- T10 Detail and models API (4 Dec): `GET /api/traces/:id` (`z.uuid()`, evaluation + manual flag + `flagged`), `GET /api/models`, `flag-repository.find`; 116 server tests.
 
 ## Environment facts (fill in during T00)
 
@@ -27,11 +28,12 @@
 
 ## Latest sessions (newest first, keep the last 5)
 
+- 4 Dec: T10 done, 219 tests pass (116 server). Developer chose strict `z.uuid()` for `:id`. `failedRules` is `[]` when no rule failed. API contract: 400 for a malformed id.
+  T19's FR-024 box widened (developer's request): 401 test loops over `/api/traces`, `/api/traces/:id`, `/api/models`; `/api/health` and `/api/ingest` stay open.
 - 4 Dec: T09 done, 209 tests pass (106 server). Developer's changes: manual flags via `EXISTS`, `COALESCE(e.rules_flagged, 0)` (unevaluated = not flagged), `ESCAPE '\'`, unknown query params ignored. Duplicate-flag test replaced (D26, closes O7). `from`/`to` normalised to UTC like D22. Verify curl OK on the real DB. NFR-002 first check: 10,000 traces in ~150 ms.
 - 4 Dec: T08 done, 182 tests pass (79 server), 23 fixtures. Developer addition: one evaluation row per trace, re-run replaces it (D25; `trace_id` already PK, schema unchanged). `createApp` falls back to `loadRules()` without `config.rules`.
 - 4 Dec: T07 done, G0 reached (developer's browser check: 3 messages → 3 traces). 145 tests pass. Additions: empty reply → 502, `aria-live`. O2 accepted (D18). SDK integration 8 lines (NFR-016). Zod 4 runs `.refine` even after `.min(1)` fails.
 - 4 Dec: T06 done, 80/80 SDK + 42/42 server. By hand: `smoke.js` stored a real `gpt-6-luna` trace (cost `null` until T07 prices). `db:peek` now shows tokens, cost, 8-char id (developer's request).
-- 4 Dec: T05 done, 70/70 SDK + 42/42 server (NFR-005 over 50 calls, NFR-020 stub adapter). D24 (neutral adapter fields). `smoke.js` not run yet (real paid call).
 
 ## Blockers and open decisions
 

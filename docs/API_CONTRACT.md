@@ -126,7 +126,7 @@ Order: newest first (FR-036).
 }
 ```
 
-`evaluation` and `manualFlag` are `null` when no row exists. Unknown id: `404 NOT_FOUND`.
+`evaluation` and `manualFlag` are `null` when no row exists. `failedRules` is always an array (`[]` when no rule failed). `flagged` is `rulesFlagged` or a manual flag (BR-03). Malformed id (not an RFC 9562 UUID): `400 VALIDATION_ERROR`. Unknown id: `404 NOT_FOUND`.
 
 ### `GET /api/models` (T10)
 

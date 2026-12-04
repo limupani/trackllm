@@ -5,6 +5,7 @@ import { errorHandler } from "./middleware/error-handler.js";
 import { loadRules } from "./config.js";
 import { createTraceRepository } from "./repositories/trace-repository.js";
 import { createEvaluationRepository } from "./repositories/evaluation-repository.js";
+import { createFlagRepository } from "./repositories/flag-repository.js";
 import { createIngestService } from "./services/ingest-service.js";
 import { createEvaluationService } from "./services/evaluation-service.js";
 import { createIngestRouter } from "./routes/ingest.js";
@@ -32,9 +33,10 @@ export function createApp({ db, config }) {
   // Routes that need storage are only mounted with a database (the T01 tests build the app without one).
   if (db) {
     const traceRepository = createTraceRepository(db);
+    const evaluationRepository = createEvaluationRepository(db);
     const evaluationService = createEvaluationService({
       traceRepository,
-      evaluationRepository: createEvaluationRepository(db),
+      evaluationRepository,
       settings: config.rules ?? loadRules(),
     });
     // D8: evaluation runs in setImmediate, after the 201 reply.
@@ -43,7 +45,12 @@ export function createApp({ db, config }) {
       onStored: (id) => evaluationService.evaluate(id),
     });
     app.use(createIngestRouter({ ingestService, apiKey: config.apiKey }));
-    app.use(createTracesRouter({ traceService: createTraceService({ traceRepository }) }));
+    const traceService = createTraceService({
+      traceRepository,
+      evaluationRepository,
+      flagRepository: createFlagRepository(db),
+    });
+    app.use(createTracesRouter({ traceService }));
   }
 
   app.use("/api", (req, res, next) => {

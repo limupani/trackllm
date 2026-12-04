@@ -99,6 +99,7 @@ export function createTraceRepository(db) {
      VALUES (${columnNames.map((name) => `@${name}`).join(", ")})`,
   );
   const findByIdStatement = db.prepare(`SELECT ${columnNames.join(", ")} FROM traces WHERE id = ?`);
+  const listModelsStatement = db.prepare("SELECT DISTINCT model FROM traces ORDER BY model");
 
   return {
     /**
@@ -116,6 +117,13 @@ export function createTraceRepository(db) {
     findById(id) {
       const row = findByIdStatement.get(id);
       return row ? fromRow(row) : null;
+    },
+
+    /**
+     * @returns {string[]} Distinct model names, sorted.
+     */
+    listModels() {
+      return listModelsStatement.all().map((row) => row.model);
     },
 
     /**
