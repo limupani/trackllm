@@ -51,7 +51,7 @@ Header: `X-TrackLLM-Key: <TRACKLLM_API_KEY>`. Body limit: 1 MB.
 
 | Field | Rule |
 |---|---|
-| `timestamp` | Required. ISO 8601 date-time string. |
+| `timestamp` | Required. ISO 8601 date-time string, ending in `Z` or with an offset such as `+05:00`. Stored as UTC (`Z`) (D22). |
 | `provider` | Required. 1 to 30 characters. |
 | `model` | Required. 1 to 100 characters. |
 | `prompt` | Required string (may be empty only if the messages were empty). |
@@ -62,7 +62,7 @@ Header: `X-TrackLLM-Key: <TRACKLLM_API_KEY>`. Body limit: 1 MB.
 | `status` | Required. `"success"` or `"error"`. |
 | `errorMessage` | String or `null`. |
 
-Unknown fields are rejected (strict schema).
+Fields not marked Required may also be left out; they are stored as `null`. Unknown fields are rejected (strict schema).
 
 | Result | Response |
 |---|---|

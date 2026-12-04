@@ -27,6 +27,7 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 | D19 | Supervisor evaluation is on **Monday 7 December**. FYP-I is frozen on Sunday 6 December at 21:00 (gate G1, tag `fyp1-eval`). Replaces O6. | Date changed by the supervisor on 4 December. |
 | D20 | The Dashboard for 7 December uses the placeholder tokens in `design/DESIGN.md`. The Illustrator designs are applied after the evaluation (8 to 11 December) by changing `tokens.css` and the screens. | No time to design and build before Sunday. Tokens keep the restyle cheap. |
 | D21 | T11, T14, T16 and T17 have a smaller "6 Dec scope". The parts left out move to T14 Part B and T22. | P1 totals about 30 hours with no slack. |
+| D22 | `POST /api/ingest` accepts a `timestamp` with `Z` or an offset and stores it as UTC (`new Date(ts).toISOString()`). Optional trace fields may be omitted and are stored as `null`. | Stored timestamps are text, so one format keeps date sorting and filtering (T09) correct. Developer's call, T03, 4 December. |
 
 ## Open
 

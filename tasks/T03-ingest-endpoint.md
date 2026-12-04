@@ -19,13 +19,13 @@ Rule checks (T08), any GET endpoint.
 
 ## Acceptance
 
-- [ ] FR-011: valid trace → 201 with an id, row stored
-- [ ] FR-012: no key and a wrong key → 401, nothing stored
-- [ ] FR-013: each missing required field → 400 naming that field, nothing stored; unknown field → 400
-- [ ] FR-014: 100 valid posts → 100 rows, 100 different ids
-- [ ] Body over 1 MB → 413
-- [ ] NFR-015: when the repository throws, the response is 500 and the next valid request succeeds
-- [ ] Tests in `server/test/ingest.test.js` pass
+- [x] FR-011: valid trace → 201 with an id, row stored
+- [x] FR-012: no key and a wrong key → 401, nothing stored
+- [x] FR-013: each missing required field → 400 naming that field, nothing stored; unknown field → 400
+- [x] FR-014: 100 valid posts → 100 rows, 100 different ids
+- [x] Body over 1 MB → 413
+- [x] NFR-015: when the repository throws, the response is 500 and the next valid request succeeds
+- [x] Tests in `server/test/ingest.test.js` pass
 
 ## Verify
 

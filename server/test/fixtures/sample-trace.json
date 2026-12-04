@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-05T09:30:00.123Z",
+  "provider": "openai",
+  "model": "sample-model",
+  "prompt": "user: What is TRACKllm?",
+  "response": "TRACKllm is a self-hostable observability tool for LLM-powered applications.",
+  "inputTokens": 12,
+  "outputTokens": 48,
+  "totalTokens": 60,
+  "costUsd": 0.0000123,
+  "latencyMs": 820,
+  "status": "success",
+  "errorMessage": null
+}

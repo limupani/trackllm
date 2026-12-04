@@ -11,7 +11,7 @@ Status values: TODO, DOING, DONE (with date), CUT (moved to a later phase, with 
 | T00 | Environment and bootstrap | P1 · G0 | 1 h | none | DONE (4 Dec) |
 | T01 | Server skeleton | P1 · G0 | 1 h | T00 | DONE (4 Dec) |
 | T02 | Database layer | P1 · G0 | 1.5 h | T01 | DONE (4 Dec) |
-| T03 | Collector ingest endpoint | P1 · G0 | 1.5 h | T02 | TODO |
+| T03 | Collector ingest endpoint | P1 · G0 | 1.5 h | T02 | DONE (4 Dec) |
 | T04 | SDK core: config, cost, trace builder | P1 · G0 | 1.5 h | T00 | TODO |
 | T05 | SDK OpenAI adapter and `chat()` | P1 · G0 | 2 h | T04 | TODO |
 | T06 | SDK trace sender | P1 · G0 | 1.5 h | T03, T05 | TODO |
