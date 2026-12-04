@@ -18,12 +18,12 @@ The filter bar (T14). Styling details that the design does not specify.
 
 ## Acceptance
 
-- [ ] FR-036: newest first, 25 per page, total shown, paging works and survives a page reload
-- [ ] FR-037: every column present, in order
-- [ ] FR-038: long prompts and responses end with "…"
-- [ ] Loading, no traces, error with Retry all shown (stop the server to test the error)
-- [ ] Status and flag readable without colour
-- [ ] Checked with `npm run seed -- --count 200 --reset`
+- [x] FR-036: newest first, 25 per page, total shown, paging works and survives a page reload (proxy: page 1 and page 8 of 200 = 25 items, newest first; `page` read from the URL, `/traces?page=3` loads; `test/trace-list.test.js`, Pagination tests)
+- [x] FR-037: every column present, in order (`test/trace-list-page.test.jsx` checks the 10 headers and 10 cells; Score "—")
+- [x] FR-038: long prompts and responses end with "…" (API previews shown as given; 24 of 25 rows on page 1 end with "…"; empty or whitespace-only response → muted "(empty)", null → "—")
+- [ ] Loading, no traces, error with Retry all shown (stop the server to test the error). **Rendered in view tests** (exact UI_SPEC messages, Retry, `role="alert"`; also no matches and page past the end). **Still open:** the live check with the server stopped. Not done: port 3000 was the developer's own server on the real database.
+- [x] Status and flag readable without colour (icon plus "Success"/"Error"/"Flagged", tested)
+- [x] Checked with `npm run seed -- --count 200 --reset`, on a **scratch** `DATABASE_PATH`, as the developer asked; the real `data/trackllm.db` was not touched
 
 ## Verify
 

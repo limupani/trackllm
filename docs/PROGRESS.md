@@ -2,8 +2,8 @@
 
 *Loaded into every Claude Code session. Keep it under 40 lines. Update it with `/finish-task`.*
 
-**Last updated:** 4 December 2026 (T12 done) · **Current task:** none
-**Next task:** T13, Trace List screen
+**Last updated:** 4 December 2026 (T13 built) · **Current task:** T13 (DOING: only the live error-state check is open)
+**Next task:** close T13 (stop server → "Could not load traces…" + Retry), then T14 Filter bar or T15 Trace Detail
 **G0 reached 4 Dec** (a day early): 3 browser messages → 3 traces. **Next gate:** G1 freeze Sun 6 December 21:00 · supervisor evaluation Mon 7 December
 
 ## Done
@@ -28,11 +28,11 @@
 
 ## Latest sessions (newest first, keep the last 5)
 
+- 4 Dec: T13 built, 309 tests pass (68 dashboard). `TraceListPage` (URL `page` + filter keys → `/api/traces`), `TraceTable` (10 columns; real `<Link>` in Time cell, row click mouse-only, developer's request), `Pagination`, `lib/trace-list.js`. Developer's choices: page past the end → "No traces on this page." + "Go to first page"; empty or whitespace-only response → muted "(empty)", null → "—". Seeded on a scratch DB, real DB untouched. Open: live error check, browser look-check.
 - 4 Dec: T12 done, 280 tests pass (39 dashboard). Developer's changes: `apiGet` skips only undefined/null/"" (keeps `false`, `0`); only null/undefined → `—`; zero cost `$0`, zero tokens `0`; positive cost rounding to zero → `< $0.000001`; `formatDateTime(value, timeZone)` (tests use "UTC"). Proxy curl OK (`/api/health` 200). Route render test via `renderToString` + `MemoryRouter` (no jsdom). Developer's browser look-check still to do.
 - 4 Dec: T11 done, 241 tests pass (138 server). 200 traces: 17 flagged, 16 errors; two `--reset` runs identical; 10,000 in 0.57 s (formal check T22). Verify ran on a scratch DB, real `data/trackllm.db` not reset. New `traceRepository.deleteAll()`; D27.
 - 4 Dec: T10 done, 219 tests pass (116 server). Developer chose strict `z.uuid()` for `:id`. `failedRules` is `[]` when no rule failed. API contract: 400 for a malformed id. T19's FR-024 box widened (developer's request): 401 test loops over `/api/traces`, `/api/traces/:id`, `/api/models`; `/api/health` and `/api/ingest` stay open.
 - 4 Dec: T09 done, 209 tests pass (106 server). Developer's changes: manual flags via `EXISTS`, `COALESCE(e.rules_flagged, 0)` (unevaluated = not flagged), `ESCAPE '\'`, unknown query params ignored. Duplicate-flag test replaced (D26, closes O7). `from`/`to` normalised to UTC like D22. Verify curl OK on the real DB. NFR-002 first check: 10,000 traces in ~150 ms.
-- 4 Dec: T08 done, 182 tests pass (79 server), 23 fixtures. Developer addition: one evaluation row per trace, re-run replaces it (D25; `trace_id` already PK, schema unchanged). `createApp` falls back to `loadRules()` without `config.rules`.
 
 ## Blockers and open decisions
 

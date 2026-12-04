@@ -11,10 +11,11 @@ const renderAt = (path) =>
   );
 
 describe("App routes", () => {
-  it("FR-037 /traces renders the layout with the Traces page", () => {
+  it("FR-037 /traces renders the layout with the Traces page, loading first", () => {
     const html = renderAt("/traces");
     expect(html).toContain("TRACKllm");
     expect(html).toContain("<h1>Traces</h1>");
+    expect(html).toContain("Loading traces…");
   });
 
   it("FR-039 /traces/:id renders the detail page with a back link", () => {

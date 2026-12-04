@@ -38,7 +38,7 @@ Behaviour comes from SRS 3.1 and the use cases. **Look** comes from the Illustra
 
 Search runs 300 ms after typing stops, or on Enter. A min greater than its max shows "Minimum must not be more than maximum." next to the field and does not search.
 
-**Table** (T13), columns in this order: Time, Model, Prompt, Response, Latency, Cost, Tokens, Status, Flag, Score. Prompt and Response show the API previews (120 characters, ellipsis). Score shows "—" until the judge exists. A row is a link to `/traces/:id` (click or Enter).
+**Table** (T13), columns in this order: Time, Model, Prompt, Response, Latency, Cost, Tokens, Status, Flag, Score. Prompt and Response show the API previews (120 characters, ellipsis). A missing response (error trace) shows "—"; an empty or whitespace-only response shows a muted "(empty)". Score shows "—" until the judge exists. The Time cell is a real link to `/traces/:id` (Tab + Enter, open in new tab); clicking elsewhere on the row also opens it (mouse only).
 
 **Below the table:** "Showing 1–25 of 312 traces" and Previous / Next buttons (`page` in the URL).
 
@@ -46,6 +46,7 @@ Search runs 300 ms after typing stops, or on Enter. A min greater than its max s
 - Loading: skeleton rows or "Loading traces…".
 - No traces at all (and no filters): "No traces yet." plus "Connect the SDK to your application to start recording LLM calls."
 - No matches: "No traces match your filters." with a "Clear filters" button.
+- Page past the end (e.g. `?page=99`): "No traces on this page." with a "Go to first page" button.
 - Error: "Could not load traces. Check that the TRACKllm server is running." with a "Retry" button.
 
 ## Screen 04: Trace Detail (`design/screens/04-trace-detail.png`)

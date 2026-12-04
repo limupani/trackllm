@@ -185,3 +185,95 @@ pre {
   background: var(--color-warning-bg);
   color: var(--color-warning);
 }
+
+.button:disabled,
+.button:disabled:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Trace List table (Screen 03) */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.trace-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.trace-table th,
+.trace-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.trace-table th {
+  color: var(--color-text-muted);
+  font-size: var(--text-small-size);
+  line-height: var(--text-small-line);
+  font-weight: var(--text-h2-weight);
+  white-space: nowrap;
+}
+
+.trace-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.trace-table__row {
+  cursor: pointer;
+}
+
+.trace-table__row:hover,
+.trace-table__row:focus-within {
+  background: var(--color-surface-alt);
+}
+
+.trace-table__nowrap {
+  white-space: nowrap;
+}
+
+.trace-table__number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.trace-table th:nth-child(n + 5):nth-child(-n + 7),
+.trace-table th:last-child {
+  text-align: right;
+}
+
+.trace-table__preview {
+  min-width: calc(var(--space-6) * 6);
+  overflow-wrap: anywhere;
+}
+
+.trace-table__empty {
+  color: var(--color-text-muted);
+}
+
+/* Paging below the table */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.pagination__summary {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.pagination__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
