@@ -41,6 +41,7 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 |---|---|---|---|
 | O4 | **Hosting for a cloud demo.** Free Render loses the SQLite file on restart. | Run locally for the defense. Decide hosting in FYP-II. | FYP-II |
 | O5 | **Team size.** SRS and SDS list two members, but one person is building. | Tell the supervisor, and update the team lists if the project is now individual. | before the report |
+| O8 | **Rule-check text on an error trace.** Trace Detail shows "✓ All rule checks passed" for an error trace, but FR-019 skips the checks for error traces (row stored with no failures). `UI_SPEC.md` has no wording for this case. Seen in T17 screenshot 5. | A small `/fix-bug` (allowed after the freeze): show "Rule checks are skipped for error traces.", add the wording to `UI_SPEC.md`, retake screenshot 5. | before Mon 7 Dec, or P2 |
 
 ## Document sync (edits the developer makes in the Word files)
 

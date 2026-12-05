@@ -17,11 +17,12 @@
 
 ## Acceptance
 
-- [ ] Fresh clone + README steps → working system (developer confirms)
-- [ ] `npm run build && npm start -w server` serves the Dashboard on port 3000
-- [ ] Integration guide example is ≤ 10 lines and works
-- [ ] Test report lists every P1 requirement as Proven, Demonstrated or Not done (with reason)
-- [ ] Five screenshots saved
+- [ ] Fresh clone + README steps → working system (developer confirms). **Moved to T22 (D21).** 6 Dec scope done instead: every quick-start command checked against `package.json` and `.env.example` on the developer's machine; optional `npm run seed -- --count 200` added and run twice on a scratch DB (200 traces each time, adds without `--reset`).
+- [ ] `npm run build && npm start -w server` serves the Dashboard on port 3000. **Moved to T22 (D21);** for the evaluation the system runs with the dev servers.
+- [ ] Integration guide example is ≤ 10 lines and works. **Moved to T22 (D21)** (NFR-016 is P2).
+- [x] Test report lists every P1 requirement as Proven, Demonstrated or Not done (with reason). **5 Dec:** 44 rows, checked by script against `docs/REQUIREMENTS.md` (each P1 ID exactly once, test counts match the test names); 39 full, 4 partial (FR-020, FR-030 to FR-032), NFR-001 moved to P2, with reasons and tasks.
+- [x] Five screenshots saved. **5 Dec:** `docs/screenshots/01` to `05`, all linked from `docs/TEST_REPORT.md` and checked by eye.
+- [x] 6 Dec scope: `npm test` passes (357 tests, exit 0). Tag `fyp1-eval` is made by the developer.
 
 ## Verify
 

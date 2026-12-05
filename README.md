@@ -14,6 +14,7 @@ cp .env.example .env      # then fill in the values (see the comments inside)
 npm run dev:server        # terminal 1: Collector + API on :3000
 npm run dev:dashboard     # terminal 2: Dashboard on :5173
 npm run dev:demo          # terminal 3: Demo Application on :3001
+npm run seed -- --count 200   # optional: add 200 sample traces to the database
 npm test                  # run all tests
 ```
 
