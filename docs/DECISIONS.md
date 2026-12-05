@@ -34,6 +34,7 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 | D25 | **One evaluation result per trace.** `evaluation_results.trace_id` is the primary key (already in T02's schema). `EvaluationRepository.save()` is an upsert: a re-run replaces `rules_flagged`, `failed_rules` and `evaluated_at` and keeps the judge columns. Decided by the developer, T08, 4 December 2026. | Re-evaluation (seed script, later rule changes) never creates duplicates or fails. |
 | D26 | **Manual flags in search (closes O7).** Search checks manual flags with `EXISTS (SELECT 1 FROM manual_flags …)`, not a join, and treats a trace with no evaluation row as not flagged (`COALESCE(e.rules_flagged, 0)`). `manual_flags.trace_id` stays the primary key, so one trace has at most one manual flag. T09 tests that a trace flagged by rules and by hand appears once and counts once, and that a second flag row is rejected. Accepted by the developer, T09, 4 December 2026. | A trace can never appear twice or inflate `total`; schema unchanged and still matches the SDS. |
 | D27 | **Seed data (T11).** Timestamps go back 30 days from the start of the current UTC hour, so `--reset` runs in the same hour give identical data. Trace ids are random (`randomUUID`), like real ingest, so seeding without `--reset` adds traces instead of failing. `evaluatedAt` differs per run. Fake models `seed-model-small` and `seed-model-large` keep seeded traces apart from real `gpt-6-luna` ones. `--reset` uses `traceRepository.deleteAll()` (evaluations and manual flags cascade; sessions and login attempts stay). | A fixed date would drop out of "last 7 days" filters within a week. Developer's call, T11, 4 December 2026. |
+| D28 | **Rule checks on an error trace (closes O8).** Trace Detail shows the muted text "Rule checks were skipped because the call failed." (no tick) for an error trace, instead of "All rule checks passed". The status check comes before the "no evaluation row" message. Wording in `UI_SPEC.md` Screen 04. Developer's call, 5 December 2026. | FR-019 skips the checks for error traces and stores a row with no failures, which the screen read as "passed". |
 
 ## Open
 
@@ -41,7 +42,6 @@ Claude Code: **never decide an open item yourself.** If a task needs one, stop a
 |---|---|---|---|
 | O4 | **Hosting for a cloud demo.** Free Render loses the SQLite file on restart. | Run locally for the defense. Decide hosting in FYP-II. | FYP-II |
 | O5 | **Team size.** SRS and SDS list two members, but one person is building. | Tell the supervisor, and update the team lists if the project is now individual. | before the report |
-| O8 | **Rule-check text on an error trace.** Trace Detail shows "✓ All rule checks passed" for an error trace, but FR-019 skips the checks for error traces (row stored with no failures). `UI_SPEC.md` has no wording for this case. Seen in T17 screenshot 5. | A small `/fix-bug` (allowed after the freeze): show "Rule checks are skipped for error traces.", add the wording to `UI_SPEC.md`, retake screenshot 5. | before Mon 7 Dec, or P2 |
 
 ## Document sync (edits the developer makes in the Word files)
 

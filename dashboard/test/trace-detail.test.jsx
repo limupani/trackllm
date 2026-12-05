@@ -190,6 +190,14 @@ describe("TraceDetailView", () => {
     expect(html).toContain("Not scored");
   });
 
+  it("FR-019 FR-040 an error trace says its rule checks were skipped, not passed", () => {
+    const html = text(success(errorTrace));
+    expect(html).toContain('<p class="muted">Rule checks were skipped because the call failed.</p>');
+    expect(html).not.toContain("All rule checks passed");
+    expect(html).not.toContain("rule-pass");
+    expect(html).not.toContain("✓");
+  });
+
   it("FR-040 the judge shows Not scored", () => {
     expect(success(successTrace)).toContain('<p class="muted">Not scored</p>');
   });

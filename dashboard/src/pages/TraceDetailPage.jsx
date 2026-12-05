@@ -88,7 +88,7 @@ function TraceDetailBody({ result, backHref, onRetry }) {
       ) : (
         <TextBlock title="Response" text={trace.response} />
       )}
-      <EvaluationPanel evaluation={trace.evaluation} />
+      <EvaluationPanel evaluation={trace.evaluation} status={trace.status} />
       {/* Manual flag panel goes here (T18). */}
     </>
   );
@@ -169,19 +169,21 @@ function ErrorBlock({ message }) {
 }
 
 /** Failed rules with readable labels, and the judge (P3, so "Not scored" for now) (FR-040). */
-function EvaluationPanel({ evaluation }) {
+function EvaluationPanel({ evaluation, status }) {
   return (
     <section className="card">
       <h2>Evaluation</h2>
       <h3 className="card__subtitle">Rule checks</h3>
-      <RuleResults evaluation={evaluation} />
+      <RuleResults evaluation={evaluation} status={status} />
       <h3 className="card__subtitle">Judge</h3>
       <JudgeResult evaluation={evaluation} />
     </section>
   );
 }
 
-function RuleResults({ evaluation }) {
+function RuleResults({ evaluation, status }) {
+  // FR-019: error traces are never checked, so their empty failure list must not read as "passed".
+  if (status === "error") return <p className="muted">Rule checks were skipped because the call failed.</p>;
   if (!evaluation) return <p className="muted">Rule checks have not run for this trace.</p>;
   if (evaluation.failedRules.length === 0) {
     return (

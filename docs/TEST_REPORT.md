@@ -19,9 +19,9 @@
 |---|---|---|---|
 | sdk | 7 | 80 | Pass |
 | server | 8 | 138 | Pass |
-| dashboard | 7 | 116 | Pass |
+| dashboard | 7 | 117 | Pass |
 | demo-app | 1 | 23 | Pass |
-| **Total** | **23** | **357** | **Pass (exit code 0)** |
+| **Total** | **23** | **358** | **Pass (exit code 0)** |
 
 Tests never call the real OpenAI API (D14). They use a local stub server and an in-memory database.
 
@@ -49,7 +49,7 @@ Tests never call the real OpenAI API (D14). They use a local stub server and an 
 | TC-FR-016 | FR-016 | Flags an empty or whitespace response | Proven | server: `evaluation`, `seed` | 4 | 5 Dec |
 | TC-FR-017 | FR-017 | Flags a response below the minimum length | Proven, Demonstrated | server: `evaluation`; T16 (2 `too_short` flags) | 4 | 5 Dec |
 | TC-FR-018 | FR-018 | Flags configured error keywords, any case | Proven | server: `evaluation` | 2 | 5 Dec |
-| TC-FR-019 | FR-019 | Records failed checks, skips error traces | Proven | server: `evaluation`, `seed` | 4 | 5 Dec |
+| TC-FR-019 | FR-019 | Records failed checks, skips error traces | Proven | server: `evaluation`, `seed`; dashboard: `trace-detail` | 5 | 5 Dec |
 | TC-FR-020 | FR-020 | Flagged = a rule failed or a manual flag | Proven (rule part); manual flag moved to P2 | server: `evaluation`. Manual flagging is T18 | 1 | 5 Dec |
 | TC-FR-029 | FR-029 | Filter by model | Proven, Demonstrated | server: `search`, `detail`; dashboard: `filter-bar`, `trace-list` | 9 | 5 Dec |
 | TC-FR-030 | FR-030 | Filter by date range | Proven (API); Dashboard control moved to P2 | server: `search`. Control is T14B | 3 | 5 Dec |
@@ -62,7 +62,7 @@ Tests never call the real OpenAI API (D14). They use a local stub server and an 
 | TC-FR-037 | FR-037 | Trace List columns | Proven, Demonstrated | dashboard: `trace-list-page`, `app`, `format`, `api-client` | 36 | 5 Dec |
 | TC-FR-038 | FR-038 | Long text cut with an ellipsis, full text on detail | Proven | dashboard: `format`, `trace-list-page` | 5 | 5 Dec |
 | TC-FR-039 | FR-039 | Trace Detail shows full trace fields | Proven, Demonstrated | server: `detail`; dashboard: `trace-detail` and 5 more | 27 | 5 Dec |
-| TC-FR-040 | FR-040 | Detail shows failed checks, "Not scored", manual flag | Proven | server: `detail`; dashboard: `trace-detail` | 11 | 5 Dec |
+| TC-FR-040 | FR-040 | Detail shows failed checks, "Not scored", manual flag | Proven | server: `detail`; dashboard: `trace-detail` | 12 | 5 Dec |
 | TC-FR-053 | FR-053 | Demo chat page | Proven, Demonstrated | demo-app: `app`; T16 full chain | 5 | 5 Dec |
 | TC-FR-054 | FR-054 | Every Demo call goes through the SDK | Proven, Demonstrated | demo-app: `app`; T16 (3 chats → 3 traces) | 1 | 5 Dec |
 | TC-FR-055 | FR-055 | Failed call → "Something went wrong, please try again" | Proven | demo-app: `app` | 5 | 5 Dec |
